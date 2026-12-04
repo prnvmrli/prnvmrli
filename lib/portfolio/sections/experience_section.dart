@@ -8,10 +8,7 @@ import '../widgets/hover_interactive_card.dart';
 class ExperienceSection extends StatelessWidget {
   final bool isMobile;
 
-  const ExperienceSection({
-    super.key,
-    required this.isMobile,
-  });
+  const ExperienceSection({super.key, required this.isMobile});
 
   @override
   Widget build(BuildContext context) {
@@ -73,9 +70,7 @@ class TimelineItem extends StatelessWidget {
               width: trackWidth,
               child: Padding(
                 padding: const EdgeInsets.only(top: 2),
-                child: Center(
-                  child: TimelineNode(isCurrent: job.isCurrent),
-                ),
+                child: Center(child: TimelineNode(isCurrent: job.isCurrent)),
               ),
             ),
             SizedBox(width: isMobile ? 12 : 16),
@@ -115,8 +110,11 @@ class TimelineItem extends StatelessWidget {
                           children: [
                             const Padding(
                               padding: EdgeInsets.only(top: 6, right: 10),
-                              child: Icon(Icons.circle,
-                                  size: 4, color: Palette.textMuted),
+                              child: Icon(
+                                Icons.circle,
+                                size: 4,
+                                color: Palette.textMuted,
+                              ),
                             ),
                             Expanded(
                               child: Text(
@@ -169,7 +167,11 @@ class TimelineItem extends StatelessWidget {
                             child: Row(
                               crossAxisAlignment: CrossAxisAlignment.stretch,
                               children: [
-                                for (int i = 0; i < job.platforms.length; i++) ...[
+                                for (
+                                  int i = 0;
+                                  i < job.platforms.length;
+                                  i++
+                                ) ...[
                                   if (i > 0) const SizedBox(width: 14),
                                   Expanded(
                                     child: ProductionPlatformCard(
@@ -255,11 +257,7 @@ class TimelineItem extends StatelessWidget {
     if (isMobile) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          title,
-          const SizedBox(height: 6),
-          period,
-        ],
+        children: [title, const SizedBox(height: 6), period],
       );
     }
 
@@ -295,10 +293,7 @@ class TimelineNode extends StatelessWidget {
             width: 1.5,
           ),
         ),
-        child: const StatusPulseDot(
-          size: 7,
-          color: Color(0xFF28CD41),
-        ),
+        child: const StatusPulseDot(size: 7, color: Color(0xFF28CD41)),
       );
     }
     return Container(
@@ -307,10 +302,7 @@ class TimelineNode extends StatelessWidget {
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         color: Palette.surface,
-        border: Border.all(
-          color: Palette.border,
-          width: 2.0,
-        ),
+        border: Border.all(color: Palette.border, width: 2.0),
       ),
     );
   }

@@ -64,11 +64,12 @@ class _InteractiveAvatarState extends State<InteractiveAvatar> {
                       child: Image.asset(
                         'assets/avatar.png',
                         fit: BoxFit.cover,
-                        errorBuilder: (context, error, stackTrace) => const Icon(
-                          Icons.person,
-                          size: 32,
-                          color: Palette.textMuted,
-                        ),
+                        errorBuilder: (context, error, stackTrace) =>
+                            const Icon(
+                              Icons.person,
+                              size: 32,
+                              color: Palette.textMuted,
+                            ),
                       ),
                     ),
                   ),

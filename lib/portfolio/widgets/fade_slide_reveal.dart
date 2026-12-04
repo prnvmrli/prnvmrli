@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
 /// Staggered entrance fade & vertical slide reveal animation.
@@ -30,10 +31,7 @@ class _FadeSlideRevealState extends State<FadeSlideReveal>
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(
-      vsync: this,
-      duration: widget.duration,
-    );
+    _controller = AnimationController(vsync: this, duration: widget.duration);
     _fadeAnimation = CurvedAnimation(
       parent: _controller,
       curve: Curves.easeOutCubic,
@@ -41,10 +39,7 @@ class _FadeSlideRevealState extends State<FadeSlideReveal>
     _slideAnimation = Tween<Offset>(
       begin: Offset(0, widget.yOffset / 100),
       end: Offset.zero,
-    ).animate(CurvedAnimation(
-      parent: _controller,
-      curve: Curves.easeOutCubic,
-    ));
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic));
 
     if (widget.delayMs <= 0) {
       _controller.forward();
@@ -66,10 +61,7 @@ class _FadeSlideRevealState extends State<FadeSlideReveal>
   Widget build(BuildContext context) {
     return FadeTransition(
       opacity: _fadeAnimation,
-      child: SlideTransition(
-        position: _slideAnimation,
-        child: widget.child,
-      ),
+      child: SlideTransition(position: _slideAnimation, child: widget.child),
     );
   }
 }

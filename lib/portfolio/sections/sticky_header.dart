@@ -59,7 +59,9 @@ class StickyHeader extends StatelessWidget {
                       borderRadius: BorderRadius.circular(6),
                       child: Padding(
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 6, vertical: 4),
+                          horizontal: 6,
+                          vertical: 4,
+                        ),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
@@ -76,10 +78,10 @@ class StickyHeader extends StatelessWidget {
                                         errorBuilder:
                                             (context, error, stackTrace) =>
                                                 const Icon(
-                                          Icons.person,
-                                          size: 16,
-                                          color: Palette.textMuted,
-                                        ),
+                                                  Icons.person,
+                                                  size: 16,
+                                                  color: Palette.textMuted,
+                                                ),
                                       ),
                                     ),
                                   ),
@@ -161,9 +163,7 @@ class StickyHeader extends StatelessWidget {
                                 onTap: onScrollToEducation,
                               ),
                               const SizedBox(width: 6),
-                              HeaderResumeButton(
-                                onTap: onDownloadResume,
-                              ),
+                              HeaderResumeButton(onTap: onDownloadResume),
                               const SizedBox(width: 6),
                               HeaderContactButton(
                                 isSelected: activeSection == 'contact',
@@ -178,15 +178,15 @@ class StickyHeader extends StatelessWidget {
                       Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          HeaderMobileResumeButton(
-                            onTap: onDownloadResume,
-                          ),
+                          HeaderMobileResumeButton(onTap: onDownloadResume),
                           const SizedBox(width: 4),
                           TextButton(
                             onPressed: onScrollToContact,
                             style: TextButton.styleFrom(
                               padding: const EdgeInsets.symmetric(
-                                  horizontal: 10, vertical: 6),
+                                horizontal: 10,
+                                vertical: 6,
+                              ),
                               backgroundColor: Colors.transparent,
                               foregroundColor: Palette.accent,
                               minimumSize: Size.zero,
@@ -234,7 +234,8 @@ class HeaderLink extends StatelessWidget {
       onPressed: onTap,
       style: ButtonStyle(
         padding: const WidgetStatePropertyAll(
-            EdgeInsets.symmetric(horizontal: 10, vertical: 6)),
+          EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+        ),
         minimumSize: const WidgetStatePropertyAll(Size.zero),
         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
         overlayColor: const WidgetStatePropertyAll(Colors.transparent),
@@ -266,7 +267,8 @@ class HeaderResumeButton extends StatelessWidget {
       onPressed: onTap,
       style: ButtonStyle(
         padding: const WidgetStatePropertyAll(
-            EdgeInsets.symmetric(horizontal: 8, vertical: 6)),
+          EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+        ),
         minimumSize: const WidgetStatePropertyAll(Size.zero),
         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
         overlayColor: const WidgetStatePropertyAll(Colors.transparent),
@@ -338,7 +340,8 @@ class HeaderContactButton extends StatelessWidget {
       onPressed: onTap,
       style: ButtonStyle(
         padding: const WidgetStatePropertyAll(
-            EdgeInsets.symmetric(horizontal: 10, vertical: 6)),
+          EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+        ),
         minimumSize: const WidgetStatePropertyAll(Size.zero),
         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
         overlayColor: const WidgetStatePropertyAll(Colors.transparent),

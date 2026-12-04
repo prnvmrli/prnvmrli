@@ -17,7 +17,7 @@ const specialization =
     'Flutter · Architecture · SDK Engineering · Real-time Systems · Performance';
 
 const aboutBio =
-    'Mobile systems engineer with nearly 5 years of experience building production software, specialising in Flutter, mobile architecture, SDK engineering, and performance-critical systems. Experienced in developing reusable mobile foundations and real-time systems for financial platforms, with a focus on reliability, maintainability, and scalability. Integrates AI-assisted SDLC workflows to improve engineering productivity and accelerate delivery.';
+    'Mobile systems engineer with nearly 5 years of experience building production Flutter apps for Android, iOS and the web, specialising in mobile architecture, state management (BLoC), performance tuning and SDK engineering. Experienced in developing reusable mobile foundations and real-time systems for financial platforms, with a focus on reliability, maintainability, and scalability. Integrates AI-assisted SDLC workflows to improve engineering productivity and accelerate delivery.';
 
 class ProjectItem {
   final String title;
@@ -74,19 +74,18 @@ const projects = [
     isInProgress: true,
   ),
   ProjectItem(
-    title: 'flutter_notification_icons — Dynamic Notification Icon Utility',
-    category: 'Flutter Package / Android Native',
-    description: 'Lightweight utility package for resolving, customizing, and styling Android notification icons, small drawables, and badge accents in Flutter applications.',
-    technicalDetails: 'Provides clean declarative APIs for dynamic asset resolution, resource tinting, and consistent notification icon presentation across diverse OEM Android distributions.',
+    title: 'anig — Android Notification Icon Generator',
+    category: 'Dart CLI / pub.dev Package',
+    description: 'Published dev-dependency CLI that turns one transparent PNG into white, alpha-preserving Android notification small icons for every density bucket, configured straight from pubspec.yaml.',
+    technicalDetails: 'Generates mdpi–xxxhdpi (optional ldpi) drawables via a pure-Dart image pipeline and writes a res/raw keep file so R8 resource shrinking never strips the icon in release builds. Also usable as a library with typed errors and sysexits-style exit codes.',
     techStack: [
-      'Flutter',
       'Dart',
-      'Android Native',
-      'Package Engineering',
-      'Asset Pipeline',
+      'CLI Tooling',
+      'Android Resources',
+      'Image Processing',
+      'pub.dev',
     ],
-    link: 'https://github.com/prnvmrli/fl-studio/tree/main/packages/flutter_notification_icons',
-    isInProgress: true,
+    link: 'https://pub.dev/packages/anig',
   ),
   ProjectItem(
     title: 'aviary — Private Dart Pub Server',
@@ -145,24 +144,27 @@ const jobs = [
   Job(
     role: 'Software Engineer',
     company: 'IOURING Private Limited',
-    period: 'Oct 2022 — Present',
+    period: 'Jan 2022 — Present',
     location: 'Chennai, India',
     isCurrent: true,
     bulletPoints: [
-      'Guided architectural decisions and implementation practices across the Flutter team, providing technical guidance and conducting code reviews to maintain code quality and consistency.',
-      'Developed and maintained 3+ cross-platform Flutter applications for financial products, supporting multi-client integrations and white-label deployments.',
-      'Developed Flutter SDKs and maintained shared Dart/Flutter libraries, enabling code reuse and consistent implementations across applications.',
-      'Applied BLoC and Clean Architecture principles to build modular, maintainable, and testable application codebases.',
-      'Integrated REST APIs, WebSockets, and Firebase services for backend communication, real-time market data, and push notifications.',
-      'Profiled and optimized Flutter application performance, addressing rendering, gesture handling, and responsiveness challenges in complex interfaces.',
-      'Integrated native Android SDK components into Flutter applications to support platform-specific functionality.',
-      'Contributed to automated testing and CI/CD workflows, using Azure Pipelines and GitHub Actions for Flutter builds, signing, and application releases.',
+      'Set architecture and code-review standards for a 13-developer Flutter team, reviewing shared-library and project code, writing technical documentation and mentoring junior developers on BLoC layering and reusable components.',
+      'Owned features end to end, working with designers, backend developers and the product team from Figma designs and requirement analysis to production release, across 3+ consumer-facing Flutter trading apps (Android and iOS) used by brokers\' retail investors, delivered as white-label builds localized into 4+ languages, plus a responsive production Flutter Web admin portal.',
+      'Developed 2 Flutter SDKs, NeoCharts (charting; taken from 0 to 1 through production launch as a Melos monorepo with versioned releases and changelogs) and NxtOption (options trading), and shared Dart/Flutter libraries, including accessible UI component libraries, using BLoC and Clean Architecture so apps reuse one tested foundation.',
+      'Integrated RESTful APIs (Dio) with token-based authentication and request retries, Firebase (Crashlytics) and FCM push notifications, and built a WebSocket streaming manager handling per-symbol subscriptions for tick-by-tick real-time market data.',
+      'Secured Flutter apps with SSL certificate pinning, biometric/PIN authentication, Android Keystore / iOS Keychain storage, root/jailbreak detection and code obfuscation, and built eKYC flows.',
+      'Implemented SQLite local databases, caching and deep linking in Flutter apps.',
+      'Optimized Flutter performance with Flutter DevTools (rendering, repaints and memory), fixing UI jank and responsiveness issues in real-time interfaces, and handled production incidents from Crashlytics crash spikes through root-cause analysis to hotfix releases.',
+      'Integrated third-party native Android/iOS SDKs and WebViews (JavaScript bridge) into Flutter via Kotlin/Swift platform channels.',
+      'Owned App Store and Google Play releases and contributed to CI/CD workflows in GitHub Actions, Fastlane and Azure Pipelines for Flutter builds, code signing (iOS provisioning profiles), build flavors and staged rollouts.',
+      'Wrote unit, widget and BLoC tests, and built end-to-end integration tests with Patrol covering native permission dialogs and multi-screen trading flows.',
+      'Developed and maintained 2+ responsive ReactJS web applications in TypeScript using Redux and Material UI.',
     ],
     platforms: [
       ProductionPlatform(
         name: 'NeoCharts',
         subtitle: 'Precision Charting Infrastructure & SDK',
-        description: 'Flutter charting SDK for financial trading platforms, featuring 60fps canvas rendering, technical indicators, interactive charts, and real-time market data streaming.',
+        description: 'Flutter charting SDK for financial trading platforms, featuring 60fps canvas rendering, technical indicators, interactive charts, and real-time market data streaming. Ships with a Next.js (Fumadocs) documentation site and a live web demo.',
         techStack: [
           'Flutter',
           'Canvas Rendering',
@@ -174,7 +176,7 @@ const jobs = [
       ProductionPlatform(
         name: 'NxtOption',
         subtitle: 'Options Trading Platform & SDK',
-        description: 'Options trading platform with real-time option-chain data, strategy analysis, interactive trading workflows, and a client trading SDK with deterministic WebSocket reconnection.',
+        description: 'SDK-first options trading app, live on Google Play, with real-time option chains, options-strategy payoff diagrams, interactive trading workflows, and a client trading SDK with deterministic WebSocket reconnection.',
         techStack: [
           'Flutter',
           'ReactJS',
@@ -197,17 +199,6 @@ const jobs = [
           'Deep Linking',
         ],
       ),
-    ],
-  ),
-  Job(
-    role: 'Software Engineering Intern',
-    company: 'IOURING Private Limited',
-    period: 'Jan 2022 — Sep 2022',
-    location: 'Chennai, India',
-    isCurrent: false,
-    bulletPoints: [
-      'Developed and maintained 2+ web applications using React, Redux, and Material UI.',
-      'Helped build Flutter UI components and integrate backend REST APIs.',
     ],
   ),
 ];
@@ -253,8 +244,8 @@ const capabilityGroups = [
     title: 'Languages & Frameworks',
     bullets: [
       'Dart',
-      'Flutter',
-      'React',
+      'Flutter (Mobile & Web)',
+      'ReactJS',
       'JavaScript',
       'TypeScript',
       'Python',
@@ -267,7 +258,7 @@ const capabilityGroups = [
     title: 'Architecture & Mobile Systems',
     bullets: [
       'Clean Architecture',
-      'BLoC',
+      'State Management (BLoC)',
       'Modularization',
       'Monorepos (Melos)',
       'SDK Development',
@@ -277,13 +268,17 @@ const capabilityGroups = [
   CapabilityGroup(
     index: '03',
     title: 'Networking & Integration',
-    bullets: ['REST APIs', 'WebSockets', 'Firebase'],
+    bullets: [
+      'REST APIs (Dio)',
+      'WebSockets',
+      'Firebase (FCM, Crashlytics, Analytics, Remote Config)',
+    ],
     accentColor: Color(0xFF28CD41), // Apple Emerald
   ),
   CapabilityGroup(
     index: '04',
     title: 'AI Tooling & Workflows',
-    bullets: ['AI-assisted SDLC', 'Local LLMs', 'Ollama', 'MCP', 'Agent Skills'],
+    bullets: ['AI-assisted SDLC', 'Ollama (Local LLMs)', 'MCP', 'Agent Skills'],
     accentColor: Color(0xFFFF9500), // Apple Amber
   ),
   CapabilityGroup(
@@ -291,12 +286,10 @@ const capabilityGroups = [
     title: 'Testing & Delivery',
     bullets: [
       'Git',
-      'Integration Testing',
-      'Patrol',
+      'Unit, Widget & BLoC Testing',
+      'Integration Testing (Patrol)',
       'Azure Pipelines',
       'GitHub Actions',
-      'Build Automation',
-      'App Store Releases',
     ],
     accentColor: Color(0xFF30B0C7), // Apple Teal
   ),

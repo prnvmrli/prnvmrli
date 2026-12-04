@@ -37,11 +37,7 @@ class ProjectsSection extends StatelessWidget {
         ),
         const SizedBox(height: 28),
         for (final item in projects)
-          ProjectCard(
-            item: item,
-            isMobile: isMobile,
-            onOpenUrl: onOpenUrl,
-          ),
+          ProjectCard(item: item, isMobile: isMobile, onOpenUrl: onOpenUrl),
       ],
     );
   }
@@ -50,10 +46,7 @@ class ProjectsSection extends StatelessWidget {
 class InProgressBadge extends StatelessWidget {
   final String label;
 
-  const InProgressBadge({
-    super.key,
-    this.label = 'In Progress',
-  });
+  const InProgressBadge({super.key, this.label = 'In Progress'});
 
   @override
   Widget build(BuildContext context) {
@@ -70,10 +63,7 @@ class InProgressBadge extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const StatusPulseDot(
-            size: 5.5,
-            color: Color(0xFFFF9500),
-          ),
+          const StatusPulseDot(size: 5.5, color: Color(0xFFFF9500)),
           const SizedBox(width: 5),
           Text(
             label,
@@ -238,11 +228,7 @@ class ProjectSourceLink extends StatelessWidget {
   final String url;
   final VoidCallback onTap;
 
-  const ProjectSourceLink({
-    super.key,
-    required this.url,
-    required this.onTap,
-  });
+  const ProjectSourceLink({super.key, required this.url, required this.onTap});
 
   @override
   Widget build(BuildContext context) {

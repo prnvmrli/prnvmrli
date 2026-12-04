@@ -96,9 +96,7 @@ class HeroSection extends StatelessWidget {
                       ),
                     ),
                   ),
-                TextSpan(
-                  text: specializationPillars[i],
-                ),
+                TextSpan(text: specializationPillars[i]),
               ],
             ],
           ),
@@ -142,12 +140,22 @@ class HeroSection extends StatelessWidget {
                 ),
               ],
             ),
-            Container(width: 4, height: 4, decoration: const BoxDecoration(shape: BoxShape.circle, color: Palette.border)),
+            Container(
+              width: 4,
+              height: 4,
+              decoration: const BoxDecoration(
+                shape: BoxShape.circle,
+                color: Palette.border,
+              ),
+            ),
             Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Icon(Icons.location_on_outlined,
-                    size: 14, color: Palette.textMuted),
+                const Icon(
+                  Icons.location_on_outlined,
+                  size: 14,
+                  color: Palette.textMuted,
+                ),
                 const SizedBox(width: 4),
                 Text(
                   location,
@@ -159,7 +167,14 @@ class HeroSection extends StatelessWidget {
                 ),
               ],
             ),
-            Container(width: 4, height: 4, decoration: const BoxDecoration(shape: BoxShape.circle, color: Palette.border)),
+            Container(
+              width: 4,
+              height: 4,
+              decoration: const BoxDecoration(
+                shape: BoxShape.circle,
+                color: Palette.border,
+              ),
+            ),
             Text(
               yearsExperience,
               style: const TextStyle(
@@ -184,8 +199,10 @@ class HeroSection extends StatelessWidget {
                 backgroundColor: Palette.accent,
                 foregroundColor: Colors.white,
                 elevation: 0,
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 18,
+                  vertical: 12,
+                ),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(8),
                 ),
@@ -203,11 +220,14 @@ class HeroSection extends StatelessWidget {
               onPressed: onScrollToProjects,
               style: OutlinedButton.styleFrom(
                 foregroundColor: Palette.accent,
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 12,
+                ),
                 side: BorderSide(
-                    color: Palette.accent.withValues(alpha: 0.35),
-                    width: 1.0),
+                  color: Palette.accent.withValues(alpha: 0.35),
+                  width: 1.0,
+                ),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(8),
                 ),
@@ -225,17 +245,20 @@ class HeroSection extends StatelessWidget {
               onPressed: onDownloadResume,
               style: OutlinedButton.styleFrom(
                 foregroundColor: Palette.textPrimary,
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-                side: const BorderSide(
-                  color: Palette.border,
-                  width: 1.0,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 12,
                 ),
+                side: const BorderSide(color: Palette.border, width: 1.0),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(8),
                 ),
               ),
-              icon: const Icon(Icons.download_rounded, size: 15, color: Palette.accent),
+              icon: const Icon(
+                Icons.download_rounded,
+                size: 15,
+                color: Palette.accent,
+              ),
               label: const Text(
                 'Resume ↓',
                 style: TextStyle(
@@ -249,8 +272,10 @@ class HeroSection extends StatelessWidget {
               onPressed: onOpenGitHub,
               style: TextButton.styleFrom(
                 foregroundColor: Palette.textSecondary,
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 12,
+                ),
               ),
               icon: const Icon(Icons.code, size: 16),
               label: const Text(
@@ -266,8 +291,10 @@ class HeroSection extends StatelessWidget {
               onPressed: onOpenLinkedIn,
               style: TextButton.styleFrom(
                 foregroundColor: Palette.textSecondary,
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 12,
+                ),
               ),
               icon: const Icon(Icons.link, size: 16),
               label: const Text(

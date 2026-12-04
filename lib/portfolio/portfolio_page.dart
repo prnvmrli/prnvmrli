@@ -90,7 +90,8 @@ class _PortfolioPageState extends State<PortfolioPage> {
     if (nameCtx != null) {
       final box = nameCtx.findRenderObject() as RenderBox?;
       if (box != null && box.hasSize) {
-        _cachedHeroNameBottomY = box.localToGlobal(Offset.zero).dy +
+        _cachedHeroNameBottomY =
+            box.localToGlobal(Offset.zero).dy +
             _scrollController.offset +
             box.size.height;
       }
@@ -261,10 +262,14 @@ class _PortfolioPageState extends State<PortfolioPage> {
                               key: _heroKey,
                               heroNameKey: _heroNameKey,
                               isMobile: isMobile,
-                              onScrollToProjects: () =>
-                                  _scrollTo(_sectionKeys['projects']!, section: 'projects'),
-                              onScrollToContact: () =>
-                                  _scrollTo(_sectionKeys['contact']!, section: 'contact'),
+                              onScrollToProjects: () => _scrollTo(
+                                _sectionKeys['projects']!,
+                                section: 'projects',
+                              ),
+                              onScrollToContact: () => _scrollTo(
+                                _sectionKeys['contact']!,
+                                section: 'contact',
+                              ),
                               onDownloadResume: _downloadResume,
                               onOpenGitHub: () => _openUrl(githubUrl),
                               onOpenLinkedIn: () => _openUrl(linkedinUrl),
@@ -367,16 +372,26 @@ class _PortfolioPageState extends State<PortfolioPage> {
                       showIdentity: showIdentity,
                       activeSection: activeSection,
                       onScrollToHero: () => _scrollTo(_heroKey),
-                      onScrollToProjects: () =>
-                          _scrollTo(_sectionKeys['projects']!, section: 'projects'),
-                      onScrollToExperience: () =>
-                          _scrollTo(_sectionKeys['experience']!, section: 'experience'),
-                      onScrollToCapabilities: () =>
-                          _scrollTo(_sectionKeys['capabilities']!, section: 'capabilities'),
-                      onScrollToEducation: () =>
-                          _scrollTo(_sectionKeys['education']!, section: 'education'),
-                      onScrollToContact: () =>
-                          _scrollTo(_sectionKeys['contact']!, section: 'contact'),
+                      onScrollToProjects: () => _scrollTo(
+                        _sectionKeys['projects']!,
+                        section: 'projects',
+                      ),
+                      onScrollToExperience: () => _scrollTo(
+                        _sectionKeys['experience']!,
+                        section: 'experience',
+                      ),
+                      onScrollToCapabilities: () => _scrollTo(
+                        _sectionKeys['capabilities']!,
+                        section: 'capabilities',
+                      ),
+                      onScrollToEducation: () => _scrollTo(
+                        _sectionKeys['education']!,
+                        section: 'education',
+                      ),
+                      onScrollToContact: () => _scrollTo(
+                        _sectionKeys['contact']!,
+                        section: 'contact',
+                      ),
                       onDownloadResume: _downloadResume,
                     );
                   },

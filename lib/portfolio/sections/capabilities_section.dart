@@ -7,10 +7,7 @@ import '../theme.dart';
 class EngineeringCapabilitiesSection extends StatelessWidget {
   final bool isMobile;
 
-  const EngineeringCapabilitiesSection({
-    super.key,
-    required this.isMobile,
-  });
+  const EngineeringCapabilitiesSection({super.key, required this.isMobile});
 
   @override
   Widget build(BuildContext context) {
@@ -29,15 +26,8 @@ class EngineeringCapabilitiesSection extends StatelessWidget {
             return Column(
               children: [
                 for (int i = 0; i < capabilityGroups.length; i++) ...[
-                  SpecMatrixRow(
-                    group: capabilityGroups[i],
-                    isWide: isWide,
-                  ),
-                  const Divider(
-                    height: 1,
-                    thickness: 1,
-                    color: Palette.border,
-                  ),
+                  SpecMatrixRow(group: capabilityGroups[i], isWide: isWide),
+                  const Divider(height: 1, thickness: 1, color: Palette.border),
                 ],
               ],
             );
@@ -52,11 +42,7 @@ class SpecMatrixRow extends StatelessWidget {
   final CapabilityGroup group;
   final bool isWide;
 
-  const SpecMatrixRow({
-    super.key,
-    required this.group,
-    required this.isWide,
-  });
+  const SpecMatrixRow({super.key, required this.group, required this.isWide});
 
   @override
   Widget build(BuildContext context) {
@@ -64,10 +50,7 @@ class SpecMatrixRow extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Container(
-          padding: const EdgeInsets.symmetric(
-            horizontal: 7,
-            vertical: 3,
-          ),
+          padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
           decoration: BoxDecoration(
             color: group.accentColor.withValues(alpha: 0.10),
             borderRadius: BorderRadius.circular(5),
@@ -117,10 +100,7 @@ class SpecMatrixRow extends StatelessWidget {
     );
 
     return Padding(
-      padding: EdgeInsets.symmetric(
-        vertical: 22,
-        horizontal: isWide ? 8 : 2,
-      ),
+      padding: EdgeInsets.symmetric(vertical: 22, horizontal: isWide ? 8 : 2),
       child: isWide
           ? Row(
               crossAxisAlignment: CrossAxisAlignment.center,
@@ -132,11 +112,7 @@ class SpecMatrixRow extends StatelessWidget {
             )
           : Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                header,
-                const SizedBox(height: 14),
-                pills,
-              ],
+              children: [header, const SizedBox(height: 14), pills],
             ),
     );
   }

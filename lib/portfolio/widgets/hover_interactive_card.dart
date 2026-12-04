@@ -43,7 +43,9 @@ class _HoverInteractiveCardState extends State<HoverInteractiveCard> {
     return MouseRegion(
       onEnter: (_) => _isHovered.value = true,
       onExit: (_) => _isHovered.value = false,
-      cursor: widget.onTap != null ? SystemMouseCursors.click : MouseCursor.defer,
+      cursor: widget.onTap != null
+          ? SystemMouseCursors.click
+          : MouseCursor.defer,
       child: GestureDetector(
         onTap: widget.onTap,
         child: ValueListenableBuilder<bool>(
@@ -52,7 +54,8 @@ class _HoverInteractiveCardState extends State<HoverInteractiveCard> {
           builder: (context, isHovered, child) {
             final br = widget.borderRadius ?? BorderRadius.circular(12);
             final borderColor = isHovered
-                ? (widget.hoverBorderColor ?? Palette.accent.withValues(alpha: 0.35))
+                ? (widget.hoverBorderColor ??
+                      Palette.accent.withValues(alpha: 0.35))
                 : (widget.normalBorderColor ?? Palette.border);
             final bgColor = isHovered
                 ? (widget.hoverBackgroundColor ?? Palette.surface)

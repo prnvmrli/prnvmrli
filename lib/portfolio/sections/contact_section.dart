@@ -47,10 +47,7 @@ class _ContactSectionState extends State<ContactSection> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const SectionHeader(
-          title: 'Contact',
-          indexTag: '05 / Direct Channels',
-        ),
+        const SectionHeader(title: 'Contact', indexTag: '05 / Direct Channels'),
         const SizedBox(height: 24),
         const Text(
           "Let's connect.",
@@ -116,7 +113,9 @@ class _ContactSectionState extends State<ContactSection> {
                         foregroundColor: Colors.white,
                         elevation: 0,
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 16, vertical: 10),
+                          horizontal: 16,
+                          vertical: 10,
+                        ),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(6),
                         ),
@@ -137,9 +136,13 @@ class _ContactSectionState extends State<ContactSection> {
                         return OutlinedButton.icon(
                           onPressed: _handleCopy,
                           style: OutlinedButton.styleFrom(
-                            foregroundColor: copied ? Palette.accent : Palette.textPrimary,
+                            foregroundColor: copied
+                                ? Palette.accent
+                                : Palette.textPrimary,
                             padding: const EdgeInsets.symmetric(
-                                horizontal: 14, vertical: 10),
+                              horizontal: 14,
+                              vertical: 10,
+                            ),
                             side: BorderSide(
                               color: copied ? Palette.accent : Palette.border,
                               width: 1.0,
@@ -197,10 +200,7 @@ class _ContactSectionState extends State<ContactSection> {
               label: 'LinkedIn',
               onTap: () => widget.onOpenUrl(linkedinUrl),
             ),
-            ChannelLink(
-              label: 'Resume (PDF)',
-              onTap: widget.onDownloadResume,
-            ),
+            ChannelLink(label: 'Resume (PDF)', onTap: widget.onDownloadResume),
           ],
         ),
       ],
@@ -212,11 +212,7 @@ class ChannelLink extends StatelessWidget {
   final String label;
   final VoidCallback onTap;
 
-  const ChannelLink({
-    super.key,
-    required this.label,
-    required this.onTap,
-  });
+  const ChannelLink({super.key, required this.label, required this.onTap});
 
   @override
   Widget build(BuildContext context) {

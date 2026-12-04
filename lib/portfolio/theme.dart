@@ -8,15 +8,25 @@ class Palette {
   static const canvasBase = Color(0xFFFBFBFD); // Warm off-white background
   static const surface = Color(0xFFFFFFFF); // Crisp white elevated card surface
   static const surfaceSecondary = Color(0xFFF5F5F7); // Neutral light surface
-  static const surfaceTertiary = Color(0xFFEBEBF0); // Subtle hover/interactive fill
+  static const surfaceTertiary = Color(
+    0xFFEBEBF0,
+  ); // Subtle hover/interactive fill
   static const surfaceContainer = Color(0xFFF5F5F7);
   static const surfaceContainerLow = Color(0xFFFAFAFC);
 
   // Typography Neutrals (WCAG AA compliant against #FBFBFD canvas & #FFFFFF surface)
-  static const textPrimary = Color(0xFF1D1D1F); // Near-black primary text (>15:1 contrast)
-  static const textSecondary = Color(0xFF515154); // Neutral dark grey (~7.5:1 contrast)
-  static const textMuted = Color(0xFF636366); // Darker neutral grey for accessible metadata & labels (~5.85:1 contrast)
-  static const outline = Color(0xFF636366); // Technical tags & labels (~5.85:1 contrast)
+  static const textPrimary = Color(
+    0xFF1D1D1F,
+  ); // Near-black primary text (>15:1 contrast)
+  static const textSecondary = Color(
+    0xFF515154,
+  ); // Neutral dark grey (~7.5:1 contrast)
+  static const textMuted = Color(
+    0xFF636366,
+  ); // Darker neutral grey for accessible metadata & labels (~5.85:1 contrast)
+  static const outline = Color(
+    0xFF636366,
+  ); // Technical tags & labels (~5.85:1 contrast)
 
   // Restrained Hairline Borders & Dividers
   static const border = Color(0xFFE5E5EA); // Hairline border
@@ -96,11 +106,7 @@ class SectionHeader extends StatelessWidget {
   final String title;
   final String indexTag;
 
-  const SectionHeader({
-    super.key,
-    required this.title,
-    required this.indexTag,
-  });
+  const SectionHeader({super.key, required this.title, required this.indexTag});
 
   @override
   Widget build(BuildContext context) {
