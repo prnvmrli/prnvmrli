@@ -32,7 +32,7 @@ void main() {
     expect(find.textContaining('android_system_chrome'), findsWidgets);
     expect(find.textContaining('anig'), findsWidgets);
     expect(find.textContaining('aviary'), findsWidgets);
-    expect(find.text('In Progress'), findsNWidgets(2));
+    expect(find.text('In Progress'), findsOneWidget);
 
     // 02: Experience (IOURING & Minimal Timeline with Green Highlight)
     expect(find.textContaining('Professional Experience'), findsWidgets);

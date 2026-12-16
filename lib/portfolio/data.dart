@@ -90,17 +90,10 @@ const projects = [
   ProjectItem(
     title: 'aviary — Private Dart Pub Server',
     category: 'Open-Source Infrastructure',
-    description: 'Self-hosted private Dart package registry with token-based access control and caching for enterprise Flutter and Dart package distribution.',
-    technicalDetails: 'Provides a private package registry and local caching layer to support modular Dart and Flutter library distribution across enterprise teams with token-based access control.',
-    techStack: [
-      'Dart',
-      'Pub Server',
-      'Package Management',
-      'HTTP Server',
-      'CLI Tooling',
-    ],
+    description: 'Self-hosted private Dart and Flutter package registry. Teams publish with `dart pub publish`; customers browse a catalog, request access, and pull approved packages with `dart pub get`.',
+    technicalDetails: 'Dart (shelf) server implementing the pub hosted-repository API with PostgreSQL storage and optional S3 package storage, plus a Flutter web portal. Role-based access (admin, developer, customer), per-package visibility, subscription-backed access requests with expiry, and scoped tokens; unknown names redirect to pub.dev.',
+    techStack: ['Dart', 'Shelf', 'PostgreSQL', 'Flutter Web', 'AWS S3'],
     link: 'https://github.com/prnvmrli/aviary',
-    isInProgress: true,
   ),
 ];
 
